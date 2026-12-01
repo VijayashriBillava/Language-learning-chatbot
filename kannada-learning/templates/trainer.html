@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Kannada Trainer</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <main class="trainer">
+        <header class="header">
+          <div>
+            <h1>Kannada Alphabet Trainer</h1>
+            <div class="muted">
+              Font outline + guide • 80% to clear • Local progress
+            </div>
+          </div>
+          <div class="controls">
+            <button id="prevBtn" class="btn ghost">◀ Prev</button>
+            <button id="nextBtn" class="btn ghost">Next ▶</button>
+            <button class="btn ghost" onclick="window.location.href='/'">
+              ⬅ Back to Home
+            </button>
+            <button id="guideBtn" class="btn">▶ Guide</button>
+            <button id="speakBtn" class="btn">🔊 Speak</button>
+            <button id="resetBtn" class="btn">Reset</button>
+          </div>
+        </header>
+
+        <section class="flash">
+          <div class="glyph" id="flashGlyph">ಅ</div>
+          <div class="meta">
+            <h2 id="glyphName">ಅ — a</h2>
+            <p id="glyphExample">ಅಮ್ಮ (amma) — mother</p>
+          </div>
+        </section>
+
+        <section class="progress-row">
+          <div class="xp-wrap">
+            <div class="xp-label">XP: <span id="xpVal">0</span></div>
+            <div class="xp-bar"><div id="xpFill"></div></div>
+          </div>
+          <div class="daily-wrap">
+            <div>Daily goal: <strong id="dailyGoal">5</strong> letters</div>
+            <div>Completed today: <strong id="dailyDone">0</strong></div>
+          </div>
+        </section>
+
+        <section class="canvas-card">
+          <div class="canvas-stack">
+            <canvas id="outlineCanvas" width="900" height="360"></canvas>
+            <canvas id="drawCanvas" width="900" height="360"></canvas>
+            <canvas id="guideCanvas" width="900" height="360"></canvas>
+          </div>
+
+          <canvas
+            id="confettiCanvas"
+            class="confetti"
+            style="display: none"
+          ></canvas>
+
+          <div class="toolbar">
+            <button id="clearBtn" class="btn">Clear</button>
+            <button id="checkBtn" class="btn primary">Check</button>
+            <div style="margin-left: auto" class="muted">
+              Attempts: <span id="attempts">0</span>
+            </div>
+          </div>
+
+          <div class="scorebar">
+            <div>Accuracy</div>
+            <div class="meter"><i id="meterFill"></i></div>
+            <div class="muted" style="min-width: 70px; text-align: right">
+              <span id="accuracyText">0%</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="footer-actions">
+          <button id="retryBtn" class="btn ghost">Retry Mistakes</button>
+          <button id="chestBtn" class="btn">Open Chest</button>
+          <div class="muted">Badges: <span id="badgeList">—</span></div>
+        </section>
+      </main>
+
+      <aside class="panel">
+        <h3>Progress</h3>
+        <div class="progress-top">
+          <div><strong id="unlockedCount">0</strong> unlocked</div>
+          <div>Streak: <strong id="streak">0</strong> days</div>
+        </div>
+
+        <div id="overview" class="list"></div>
+
+        <h3>Badges</h3>
+        <div id="badges" class="badges"></div>
+
+        <div style="margin-top: 12px">
+          <button id="exportBtn" class="btn">Export</button>
+          <button id="importBtn" class="btn">Import</button>
+          <p class="muted">Progress saved in localStorage only.</p>
+        </div>
+      </aside>
+    </div>
+
+    <div id="popupSlot" aria-live="polite"></div>
+    <script src="/static/js/trainer.js"></script>
+  </body>
+</html>

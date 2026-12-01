@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kannada Chatbot</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap");
+
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "Inter", sans-serif;
+        background: #f0f4f8;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+
+      .main-container {
+        display: flex;
+        width: 900px;
+        max-width: 95%;
+        height: 600px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+        border-radius: 20px;
+        overflow: hidden;
+        background: #fff;
+      }
+
+      /* Sidebar / Info Panel */
+      .sidebar {
+        width: 250px;
+        background: linear-gradient(to bottom, #3a5d23, #4f7436ff);
+        color: white;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .sidebar h2 {
+        margin-top: 0;
+        font-size: 22px;
+        font-weight: 600;
+      }
+
+      .sidebar p {
+        font-size: 14px;
+        line-height: 1.5;
+        margin-bottom: 10px;
+      }
+
+      .chat-area {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+      }
+
+      .chat-header {
+        padding: 18px;
+        background: #fff;
+        font-size: 20px;
+        font-weight: 600;
+        border-bottom: 1px solid #ddd;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .chat-header .nav-btn {
+        font-size: 14px;
+        padding: 5px 10px;
+        border-radius: 8px;
+        border: none;
+        background: #3a5d23;
+        color: white;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .chat-header .nav-btn:hover {
+        background: #3a5d23;
+      }
+
+      #chat-box {
+        flex: 1;
+        padding: 20px;
+        overflow-y: auto;
+        background: #f9fafb;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .message {
+        max-width: 65%;
+        padding: 12px 18px;
+        border-radius: 20px;
+        line-height: 1.5;
+        font-size: 15px;
+        word-wrap: break-word;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        animation: fadeIn 0.3s ease;
+      }
+
+      .user {
+        align-self: flex-end;
+        background: #3a5d23;
+        color: white;
+        border-bottom-right-radius: 5px;
+      }
+
+      .bot {
+        align-self: flex-start;
+        background: #e5e7eb;
+        color: #111827;
+        border-bottom-left-radius: 5px;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .input-area {
+        display: flex;
+        gap: 10px;
+        padding: 15px;
+        background: #fff;
+        border-top: 1px solid #ddd;
+      }
+
+      #user-input {
+        flex: 1;
+        padding: 12px 18px;
+        border-radius: 25px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+        outline: none;
+        transition: all 0.2s;
+      }
+
+      #user-input:focus {
+        border-color: #3a5d23;
+        box-shadow: 0 0 5px #456a2cff;
+      }
+
+      .input-area button {
+        width: 50px;
+        height: 50px;
+        border: none;
+        border-radius: 50%;
+        background: #3a5d23;
+        color: white;
+        font-size: 20px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s;
+      }
+
+      .input-area button:hover {
+        background: #3a5d23;
+      }
+
+      .input-area button:active {
+        transform: scale(0.95);
+      }
+
+      .mic-icon::before {
+        content: "🎤";
+      }
+      .clear-icon::before {
+        content: "🗑️";
+      }
+
+      /* Scrollbar styling */
+      #chat-box::-webkit-scrollbar {
+        width: 8px;
+      }
+      #chat-box::-webkit-scrollbar-thumb {
+        background: #9ca3af;
+        border-radius: 4px;
+      }
+      #chat-box::-webkit-scrollbar-track {
+        background: #f3f4f6;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="main-container">
+      <div class="sidebar">
+        <h2>Welcome!</h2>
+        <p>Talk with your Kannada chatbot 😄</p>
+        <p>
+          Try typing: <br />• hi<br />• yenu madutta iddira<br />• nanage
+          santosha
+        </p>
+        <p>Use the mic 🎤 to speak or clear 🗑️ to reset chat</p>
+        <p>Have fun chatting!</p>
+      </div>
+
+      <div class="chat-area">
+        <div class="chat-header">
+          Kannada Chatbot
+          <button class="nav-btn" onclick="window.location.href='/'">
+            ⬅ Back to Home
+          </button>
+        </div>
+
+        <div id="chat-box"></div>
+
+        <div class="input-area">
+          <input id="user-input" type="text" placeholder="Type Here......." />
+          <button onclick="sendMessage()">➤</button>
+          <button class="mic-icon" onclick="startMic()"></button>
+          <button class="clear-icon" onclick="clearChat()"></button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function sendMessage() {
+        const input = document.getElementById("user-input");
+        const text = input.value.trim();
+        if (!text) return;
+
+        addMessage("user", text);
+
+        fetch("/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: text }),
+        })
+          .then((res) => res.json())
+          .then((data) => addMessage("bot", data.reply));
+
+        input.value = "";
+      }
+
+      function addMessage(sender, text) {
+        const box = document.getElementById("chat-box");
+        const div = document.createElement("div");
+        div.className = `message ${sender}`;
+        div.textContent = text;
+        box.appendChild(div);
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function startMic() {
+        if (!("webkitSpeechRecognition" in window)) {
+          alert("Browser does not support voice input.");
+          return;
+        }
+
+        const recognition = new webkitSpeechRecognition();
+        recognition.lang = "kn-IN";
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 1;
+
+        recognition.onresult = function (event) {
+          const transcript = event.results[0][0].transcript;
+          document.getElementById("user-input").value = transcript;
+          sendMessage();
+        };
+
+        recognition.onerror = function (event) {
+          console.error("Voice recognition error:", event.error);
+        };
+
+        recognition.start();
+      }
+
+      function clearChat() {
+        const box = document.getElementById("chat-box");
+        const input = document.getElementById("user-input");
+        box.innerHTML = "";
+        input.value = "";
+        input.focus();
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Language Learning Chatbot</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        text-align: center;
+        background: #fdfdfd;
+      }
+      header {
+        background: #fdfdfd;
+        padding: 30px 20px 10px;
+      }
+      header h1 {
+        font-size: 2rem;
+        color: #4a752c;
+      }
+      header p {
+        font-size: 1rem;
+        color: #444;
+      }
+      .container {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin: 30px auto;
+        max-width: 1000px;
+      }
+      .card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        padding: 20px;
+        margin: 15px;
+        width: 280px;
+        transition: transform 0.2s;
+        cursor: pointer; /* make it clickable */
+      }
+      .card:hover {
+        transform: translateY(-5px);
+      }
+      .card h3 {
+        color: #222;
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+      }
+      .card p {
+        color: #555;
+        font-size: 0.95rem;
+      }
+      /* Quiz Section */
+      #quiz-section {
+        margin: 40px auto;
+        max-width: 600px;
+        padding: 20px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        display: none; /* hidden by default */
+      }
+      .option {
+        display: block;
+        margin: 10px auto;
+        padding: 10px;
+        font-size: 16px;
+        cursor: pointer;
+        width: 80%;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+        background: #f8f8f8;
+      }
+      .option:hover {
+        background: #e6ffe6;
+      }
+      #feedback {
+        font-weight: bold;
+        margin-top: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>ಕನ್ನಡ ಕಲಿಕೆ</h1>
+      <h2>Language Learning Chatbot</h2>
+      <p>
+        Master the beautiful Kannada language through interactive translation,
+        exercises, and conversations
+      </p>
+    </header>
+
+    <div class="container">
+      <div class="card" onclick="window.location.href='/language-translator'">
+        <h3>Language Translator</h3>
+        <p>
+          Translate English text to Kannada instantly. Perfect for learning new
+          words and phrases in context.
+        </p>
+      </div>
+      <div class="card" onclick="window.location.href='/quiz'">
+        <h3>Verbal Exercises</h3>
+        <p>
+          Practice your Kannada vocabulary and grammar through interactive
+          exercises and quizzes.
+        </p>
+      </div>
+
+      <div class="card" onclick="window.location.href='/dialog-flow'">
+        <h3>Dialog Flow</h3>
+        <p>
+          Have conversations in Kannada with our AI bot. Practice real-world
+          communication skills.
+        </p>
+      </div>
+
+      <div class="card" onclick="window.location.href='/trainer'">
+        <h3>Practice and Learn</h3>
+        <p>Learn how to write and Learn</p>
+      </div>
+    </div>
+
+    <!-- QUIZ SECTION -->
+    <div id="quiz-section">
+      <h1>Kannada Learning Quiz</h1>
+      <div id="quiz"></div>
+      <p id="feedback"></p>
+    </div>
+
+    <script>
+      async function loadQuestion() {
+        const response = await fetch("http://127.0.0.1:5000/exercise");
+        const data = await response.json();
+
+        const quizDiv = document.getElementById("quiz");
+        quizDiv.innerHTML = `<h3>${data.question}</h3>`;
+
+        data.options.forEach((option, i) => {
+          const btn = document.createElement("button");
+          btn.textContent = option;
+          btn.classList.add("option");
+          btn.onclick = () => {
+            if (i === data.correct) {
+              document.getElementById("feedback").innerText =
+                "✅ Correct! " + data.explanation;
+            } else {
+              document.getElementById("feedback").innerText =
+                "❌ Wrong! " + data.explanation;
+            }
+            setTimeout(loadQuestion, 2000);
+          };
+          quizDiv.appendChild(btn);
+        });
+      }
+
+      // Show quiz when "Verbal Exercises" card is clicked
+      document.getElementById("exercise-card").onclick = () => {
+        document.getElementById("quiz-section").style.display = "block";
+        loadQuestion();
+        window.scrollTo({
+          top: document.getElementById("quiz-section").offsetTop,
+          behavior: "smooth",
+        });
+      };
+    </script>
+  </body>
+</html>
