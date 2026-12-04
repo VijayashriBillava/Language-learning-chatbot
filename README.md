@@ -84,6 +84,12 @@ python app.py
 http://127.0.0.1:5000
 ```
 
+
+## 🌐 Live Demo
+
+[🚀 Try Kannada Language Learning Chatbot](https://language-learning-chatbot-0r5n.onrender.com/)
+
+
 ## Author
 
 **Vijayashri J M**
